@@ -1,55 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Inter, Bebas_Neue, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
-import { PageTransition } from "@/components/PageTransition";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Suspense } from "react";
-import { Cursor } from "@/components/Cursor";
-import { GlobalGlow } from "@/components/GlobalGlow";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationJsonLd } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/seo";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-sans-custom",
-  display: "swap",
-  preload: true,
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-display-custom",
-  display: "swap",
-  preload: true,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-custom",
-  display: "swap",
-  preload: false,
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-serif-custom",
-  display: "swap",
-  preload: false,
-});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0C0C0C",
+  themeColor: "#eff3ea",
 };
 
 export const metadata: Metadata = {
@@ -137,11 +101,10 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable} ${sourceSerif.variable}`}
     >
       <head>
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#0C0C0C" />
+        <meta name="theme-color" content="#eff3ea" />
         <meta name="geo.region" content="IN" />
         <meta name="geo.placename" content="India" />
         <link rel="icon" href="/favicon.ico" />
@@ -160,17 +123,13 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd} />
       </head>
       <body suppressHydrationWarning>
-        <Cursor />
-        <GlobalGlow />
-        <PageTransition>
-          <main>{children}</main>
-          <Suspense fallback={null}>
-            <Analytics />
-            <GoogleAnalytics />
-            <CookieBanner />
-            <SpeedInsights />
-          </Suspense>
-        </PageTransition>
+        <main>{children}</main>
+        <Suspense fallback={null}>
+          <Analytics />
+          <GoogleAnalytics />
+          <CookieBanner />
+          <SpeedInsights />
+        </Suspense>
       </body>
     </html>
   );

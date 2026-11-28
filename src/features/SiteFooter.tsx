@@ -1,41 +1,34 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { usePageTransition } from "@/components/PageTransition";
+import Link from "next/link";
 
 function getTimeRange() {
-  const now = new Date();
-  const hours = now.getHours().toString().padStart(2, "0");
-  const minutes = now.getMinutes().toString().padStart(2, "0");
-  return `${hours}:${minutes}`;
+  return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }).format(new Date());
+}
+
+function NavLink({ href, className, style, children }: { href: string; className?: string; style?: React.CSSProperties; children: React.ReactNode; }) {
+  return <Link href={href} className={className} style={style}>{children}</Link>;
 }
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
   const [timeRange, setTimeRange] = useState("09–19");
-  const { navigateTo } = usePageTransition();
 
-  function NavLink({ href, className, style, children }: { href: string; className?: string; style?: React.CSSProperties; children: React.ReactNode; }) {
-    return (
-      <a
-        href={href}
-        className={className}
-        style={{ cursor: "pointer", textDecoration: "none", ...style }}
-        onClick={(e) => { e.preventDefault(); navigateTo(href); }}
-      >
-        {children}
-      </a>
-    );
-  }
 
   useEffect(() => {
-    setTimeRange(getTimeRange());
+    const id = setTimeout(() => {
+      setTimeRange(getTimeRange());
+    }, 0);
     const interval = setInterval(() => setTimeRange(getTimeRange()), 60000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(id);
+      clearInterval(interval);
+    };
   }, []);
 
   return (
-    <footer className="relative mt-32 border-t border-border/60 bg-background">
+    <footer className="studio-footer relative border-t" style={{ marginTop: "clamp(64px, 8vw, 128px)" }}>
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -167,8 +160,8 @@ export function SiteFooter() {
 
         <div className="mt-20 flex flex-col gap-4 border-t border-border/60 pt-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <NavLink href="/" style={{ textDecoration: "none" }}>
-              <span className="font-heading text-xl font-bold tracking-tight" style={{ color: "hsl(var(--foreground))" }}>
+            <NavLink href="/">
+              <span className="font-sans text-sm font-semibold tracking-tight" style={{ color: "hsl(var(--foreground))" }}>
                 2x<span style={{ color: "hsl(var(--muted-foreground))" }}>Studio</span>
               </span>
             </NavLink>
@@ -177,8 +170,8 @@ export function SiteFooter() {
             </p>
           </div>
           <p className="flex items-center gap-2 font-mono text-[11px]" style={{ color: "hsl(var(--muted-foreground))" }}>
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" style={{ background: "hsl(var(--green))" }} />
-            v2.0 — Engineered, not assembled
+            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "hsl(var(--green))" }} />
+            Remote-first · India
           </p>
         </div>
       </div>

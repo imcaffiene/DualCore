@@ -85,16 +85,16 @@ export function CharButton({
 
   const variantMap: Record<string, { base: React.CSSProperties; hov: React.CSSProperties }> = {
     filled: {
-      base: { background: "#FF6B00", border: "1.5px solid #FF6B00", color: "#fff" },
-      hov:  { background: "#D95A00", border: "1.5px solid #D95A00", color: "#fff" },
+      base: { background: "hsl(var(--primary))", border: "1.5px solid hsl(var(--primary))", color: "#fff" },
+      hov:  { background: "hsl(var(--primary))", border: "1.5px solid hsl(var(--primary))", color: "#fff" },
     },
     outline: {
-      base: { background: "transparent", border: "1.5px solid #333", color: "#CCC" },
-      hov:  { background: "#FF6B00",    border: "1.5px solid #FF6B00", color: "#fff" },
+      base: { background: "transparent", border: "1.5px solid hsl(var(--border))", color: "hsl(var(--foreground))" },
+      hov:  { background: "hsl(var(--primary))",    border: "1.5px solid hsl(var(--primary))", color: "#fff" },
     },
     ghost: {
-      base: { background: "transparent", border: "1.5px solid #2A2A2A", color: "#777" },
-      hov:  { background: "transparent", border: "1.5px solid #FF6B00", color: "#FF6B00" },
+      base: { background: "transparent", border: "1.5px solid hsl(var(--border))", color: "hsl(var(--text3))" },
+      hov:  { background: "transparent", border: "1.5px solid hsl(var(--primary))", color: "hsl(var(--primary))" },
     },
   };
 

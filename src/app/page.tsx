@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { canonicalUrl } from "@/lib/seo";
 import { Navigation } from "@/features/Navigation";
 import { SiteFooter } from "@/features/SiteFooter";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/projectData";
 import { Hero } from "@/features/Hero";
 import { Services } from "@/features/Services";
 import { WhyUs } from "@/features/WhyUs";
@@ -50,14 +53,18 @@ export default function HomePage() {
 
       <Hero />
 
-      <section id="services" className="border-t border-border">
-        <Services />
+      <section className="studio-wrap studio-section selected-work">
+        <div className="split-heading"><h2>Selected work</h2><Link className="studio-link" href="/projects">All projects <ArrowUpRight size={16} /></Link></div>
+        <div className="work-pair">{[projects[0], projects[1]].map(project => (
+          <Link href={`/projects/${project.id}`} key={project.id} className="work-preview">
+            <small>{project.client} · {project.year}</small>
+            <h3>{project.title.split(" — ")[0]} <ArrowUpRight /></h3>
+            <p>{project.title.split(" — ")[1]}</p>
+          </Link>
+        ))}</div>
       </section>
-
-      <section id="process" className="border-t border-border">
-        <WhyUs />
-      </section>
-
+      <Services />
+      <WhyUs />
       <Contact />
 
       <SiteFooter />

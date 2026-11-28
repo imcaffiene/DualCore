@@ -69,7 +69,7 @@ function Block({
 }) {
   return (
     <div>
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground/50">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
       </h2>
       <p className="mt-4 text-base leading-relaxed text-foreground/85 sm:text-lg">
@@ -104,7 +104,7 @@ export default async function CaseStudyPage({
           <CaseStudyHeroMotion>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground/50 transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> All work
             </Link>
@@ -126,7 +126,7 @@ export default async function CaseStudyPage({
             </p>
 
             {/* Meta strip */}
-            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-4 backdrop-blur-sm">
+            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 backdrop-blur-sm">
               {[
                 { label: "Client", value: project.client },
                 { label: "Duration", value: project.duration },
@@ -137,8 +137,8 @@ export default async function CaseStudyPage({
                   href: isValidUrl(project.liveUrl) ? project.liveUrl : undefined,
                 },
               ].map((item) => (
-                <div key={item.label} className="bg-black/40 p-5">
-                  <div className="text-[10px] font-semibold uppercase tracking-wider text-foreground/40">
+                <div key={item.label} className="bg-card p-5">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {item.label}
                   </div>
                   {item.href ? (
@@ -170,7 +170,7 @@ export default async function CaseStudyPage({
           {/* Sidebar */}
           <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-foreground/50">
+              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Stack
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
@@ -191,16 +191,16 @@ export default async function CaseStudyPage({
             <Block label="The Problem">{project.problem}</Block>
 
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground/50">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Our Approach
               </h2>
               <ol className="mt-4 space-y-3">
                 {project.approach.map((step, i) => (
                   <li
                     key={step}
-                    className="flex items-start gap-4 rounded-2xl border border-white/8 bg-white/2 backdrop-blur-sm p-5"
+                    className="flex items-start gap-4 rounded-2xl border border-border bg-bg2 backdrop-blur-sm p-5"
                   >
-                    <span className="font-heading text-sm font-bold text-foreground/40">
+                    <span className="font-heading text-sm font-bold text-muted-foreground">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-sm leading-relaxed text-foreground/85">
@@ -221,17 +221,17 @@ export default async function CaseStudyPage({
       <section className="relative z-10 border-t border-border py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center">
-            <span className="text-xs font-semibold uppercase tracking-wider text-foreground/50">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               By the numbers
             </span>
             <h2 className="mt-4 font-heading text-3xl font-bold sm:text-4xl">
               <span className="text-gradient">Results that matter.</span>
             </h2>
           </div>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/8 bg-white/8 sm:grid-cols-2 lg:grid-cols-4 backdrop-blur-sm">
+          <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 backdrop-blur-sm">
             {project.metrics.map((m, i) => (
               <MetricsMotion key={m.label} delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col items-center justify-center bg-black/40 p-8 text-center">
+                <div className="flex h-full flex-col items-center justify-center bg-card p-8 text-center">
                   <div className="font-heading text-4xl font-bold text-gradient sm:text-5xl">
                     {m.value}
                   </div>
@@ -251,9 +251,9 @@ export default async function CaseStudyPage({
           <div className="grid gap-4 sm:grid-cols-2">
             <Link
               href={`/projects/${prev.id}`}
-              className="group glass rounded-2xl p-6 transition-all hover:bg-white/5"
+              className="group glass rounded-2xl p-6 transition-all hover:bg-bg2"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-foreground/50">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 <ArrowLeft className="h-3.5 w-3.5" /> Previous
               </div>
               <div className="mt-2 font-heading text-lg font-semibold text-foreground transition-colors group-hover:text-foreground/80">
@@ -262,9 +262,9 @@ export default async function CaseStudyPage({
             </Link>
             <Link
               href={`/projects/${next.id}`}
-              className="group glass rounded-2xl p-6 text-right transition-all hover:bg-white/5"
+              className="group glass rounded-2xl p-6 text-right transition-all hover:bg-bg2"
             >
-              <div className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-wider text-foreground/50">
+              <div className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Next <ArrowRight className="h-3.5 w-3.5" />
               </div>
               <div className="mt-2 font-heading text-lg font-semibold text-foreground transition-colors group-hover:text-foreground/80">

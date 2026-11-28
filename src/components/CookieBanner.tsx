@@ -4,18 +4,18 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
-type Consent = "granted" | "denied" | null;
 
 export function CookieBanner() {
-  const [consent, setConsent] = useState<Consent>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     // Check if user already decided
-    const stored = localStorage.getItem("2xStudio:cookie-consent") as Consent;
+    const stored = localStorage.getItem("2xStudio:cookie-consent");
     if (stored === "granted" || stored === "denied") {
-      setConsent(stored);
-      applyConsent(stored);
+      const id = setTimeout(() => {
+        applyConsent(stored);
+      }, 0);
+      return () => clearTimeout(id);
     } else {
       // Show banner after short delay so page loads first
       const t = setTimeout(() => setVisible(true), 1200);
@@ -36,14 +36,12 @@ export function CookieBanner() {
 
   function handleAccept() {
     localStorage.setItem("2xStudio:cookie-consent", "granted");
-    setConsent("granted");
     applyConsent("granted");
     setVisible(false);
   }
 
   function handleDecline() {
     localStorage.setItem("2xStudio:cookie-consent", "denied");
-    setConsent("denied");
     applyConsent("denied");
     setVisible(false);
   }
@@ -59,18 +57,16 @@ export function CookieBanner() {
           role="dialog"
           aria-label="Cookie consent"
           aria-live="polite"
-          className="fixed bottom-6 left-4 right-4 z-50 mx-auto max-w-lg"
+          className="consent-popup fixed bottom-4 left-4 z-50"
         >
-          <div className="glass rounded-2xl border border-white/[0.1] bg-black/[0.5] backdrop-blur-3xl supports-[backdrop-filter]:bg-black/[0.42] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.48)]">
+          <div className="rounded-xl border border-border bg-white p-4 shadow-lg">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <p className="text-sm font-semibold text-foreground">
-                  We use cookies 🍪
+                  Analytics preferences
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  We use Google Analytics to understand how visitors use this
-                  site — pages visited, time spent, and location (no personal
-                  data). You can decline and nothing will be tracked.
+                  Allow Google Analytics to measure visits to this site?
                 </p>
               </div>
               {/* Dismiss without deciding — treated as declined */}
