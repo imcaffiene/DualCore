@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import { canonicalUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { projects } from "@/data/projectData";
 import { Navigation } from "@/features/Navigation";
 import { CaseStudyHeroMotion, MetricsMotion } from "@/components/CaseStudyMotion";
@@ -40,22 +40,7 @@ export async function generateMetadata({
   const project = projects.find((p) => p.id === projectId);
   if (!project) return {};
 
-  const title = `${project.title} — Case Study | 2xStudio`;
-  return {
-    title,
-    description: project.description,
-    openGraph: {
-      title,
-      description: project.description,
-      images: [{ url: project.image }],
-      url: canonicalUrl(`/projects/${project.id}`),
-    },
-    twitter: {
-      card: "summary_large_image",
-      images: [project.image],
-    },
-    alternates: { canonical: canonicalUrl(`/projects/${project.id}`) },
-  };
+  return pageMetadata(`/projects/${project.id}`, project.title, project.description, project.image);
 }
 
 

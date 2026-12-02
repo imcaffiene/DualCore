@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/404", "/500"],
+        disallow: ["/api/", "/404", "/500"],
       },
 
       // ── OpenAI (ChatGPT, GPT-4, Browse with Bing) ──

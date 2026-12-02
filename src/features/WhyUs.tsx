@@ -2,7 +2,7 @@ const items = [
   {
     num: "01",
     heading: "Discovery",
-    body: "We get inside your head, your users' heads, and the problem itself. No code, no Figma — just clarity about what we're building and why.",
+    body: "We walk through the task your users need to complete, map their current workflow, and agree on what the first release should cover.",
     tag: "Phase 01",
     stat: "Clarity",
     deliverables: ["Stakeholder interviews + workflow mapping", "Scope definition and shared project board", "Fixed-price quote and signed SOW"],

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Layers2, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const pages = [["Work", "/projects"], ["Studio", "/about"], ["Journal", "/blog"]];
 
@@ -16,7 +16,7 @@ export function Navigation() {
       if (open && e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
     }}>
       <div className="studio-wrap studio-bar">
-        <Link href="/" className="wordmark" aria-label="2xStudio home"><Layers2 aria-hidden size={29} strokeWidth={2.2} />2xStudio</Link>
+        <Link href="/" className="wordmark" aria-label="2xStudio home"><b aria-hidden>2×</b>Studio</Link>
         <button ref={toggle} className="menu-toggle" aria-controls="site-nav" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>

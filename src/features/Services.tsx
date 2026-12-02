@@ -1,32 +1,32 @@
 const services = [
   {
     num: "01",
-    title: "Complex Apps",
-    desc: "Multi-tenant platforms, real-time systems, and architectures that don't crumble at scale.",
+    title: "Full-stack web development",
+    desc: "We build SaaS products with customer accounts, billing, and reporting. For DMFlow, that included a queue to deliver Instagram messages.",
     tags: ["SaaS", "Real-time", "Multi-tenant"],
   },
   {
     num: "02",
-    title: "AI Agents",
-    desc: "Multi-agent orchestration, tool-calling, RAG pipelines — production, not prototype.",
+    title: "AI agent development",
+    desc: "We connect language models to your data and tools so an agent can retrieve information and act on it inside your product.",
     tags: ["LangGraph", "RAG", "Orchestration"],
   },
   {
     num: "03",
-    title: "Automation",
-    desc: "Internal tools, workflow engines, and integrations that do the work of ten people.",
+    title: "Workflow automation",
+    desc: "We connect the tools your team already uses. In Nodebase, operators can route a Stripe event to Slack or send a form response to an AI summarizer.",
     tags: ["Workflows", "Integrations", "Triggers"],
   },
   {
     num: "04",
-    title: "Mobile Apps",
-    desc: "React Native + Expo apps that ship to both stores. Performance-first, always.",
-    tags: ["React Native", "Expo", "iOS & Android"],
+    title: "Mobile app development",
+    desc: "We build iOS and Android apps. Fridge AI uses a phone camera to identify ingredients and suggest recipes.",
+    tags: ["Flutter", "iOS", "Android"],
   },
   {
     num: "05",
-    title: "DevOps & Infra",
-    desc: "CI/CD, observability, cloud infrastructure. We own the full stack, not just the code.",
+    title: "Cloud infrastructure",
+    desc: "We set up deployments, background jobs, and monitoring so your team can release changes and investigate failures.",
     tags: ["AWS", "Terraform", "k8s"],
   },
 ];

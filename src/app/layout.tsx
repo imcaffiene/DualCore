@@ -13,37 +13,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#eff3ea",
+  themeColor: "#faf9f6",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.2xstudio.in/"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "2xStudio — AI Agents & Full-Stack Engineering Studio",
     template: "%s | 2xStudio",
   },
-  description:
-    "We build production AI agents, automation systems, and complex full-stack applications. Two senior engineers shipping complex apps, AI agents, automation, and mobile apps. Available for new projects.",
-  keywords: [
-    "AI agents",
-    "AI agent development",
-    "hire AI developers",
-    "full-stack development",
-    "automation systems",
-    "SaaS development",
-    "Next.js development",
-    "mobile app development",
-    "React Native",
-    "Flutter",
-    "production AI",
-    "workflow automation",
-    "engineering studio",
-    "freelance developers",
-    "hire developers",
-    "LLM integration",
-    "OpenAI",
-    "software agency India",
-  ],
+  description: "A two-person software studio in India building web products, mobile apps, AI agents, and workflow automation.",
   authors: [
     { name: "Sumit Kumar", url: `${SITE_URL}/about` },
     { name: "Shubham Singh", url: `${SITE_URL}/about` },
@@ -104,10 +83,9 @@ export default function RootLayout({
     >
       <head>
         <meta charSet="utf-8" />
-        <meta name="theme-color" content="#eff3ea" />
+        <meta name="theme-color" content="#faf9f6" />
         <meta name="geo.region" content="IN" />
         <meta name="geo.placename" content="India" />
-        <link rel="icon" href="/favicon.ico" />
         <link rel="sitemap" type="application/xml" href={`${SITE_URL}/sitemap.xml`} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {/* RSS Autodiscovery — tells feed readers and Google about your RSS feed */}

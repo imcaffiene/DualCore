@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { canonicalUrl } from "@/lib/seo";
+import { pageMetadata, canonicalUrl } from "@/lib/seo";
 import { getAllPosts } from "@/lib/blog";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBlogListJsonLd } from "@/lib/blog";
@@ -8,49 +8,12 @@ import { Navigation } from "@/features/Navigation";
 import { SiteFooter } from "@/features/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "Blog — AI Engineering Insights | 2xStudio",
-  description:
-    "Engineering insights on building production AI agents, full-stack applications, automation systems, and mobile apps. Written by the engineers at 2xStudio.",
-  keywords: [
-    "AI agent engineering",
-    "production AI systems",
-    "full-stack development blog",
-    "LLM integration guide",
-    "automation engineering",
-    "Next.js tutorial",
-    "software engineering blog",
-    "AI architecture",
-    "SaaS engineering",
-    "TypeScript engineering",
-    "multi-agent systems",
-    "AI development insights",
-  ],
-  openGraph: {
-    title: "Blog — AI Engineering Insights | 2xStudio",
-    description:
-      "Production AI agents, full-stack apps, and automation — engineering insights from the engineers at 2xStudio.",
-    url: canonicalUrl("/blog"),
-    type: "website",
-    images: [
-      {
-        url: "https://www.2xstudio.in/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "2xStudio Engineering Blog",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog — AI Engineering Insights | 2xStudio",
-    description:
-      "Engineering insights on building production AI agents, full-stack applications, and automation systems.",
-    images: ["https://www.2xstudio.in/og-image.png"],
-  },
-  alternates: {
-    canonical: canonicalUrl("/blog"),
-    types: { "application/rss+xml": "https://www.2xstudio.in/feed.xml" },
-  },
+  ...pageMetadata(
+  "/blog",
+  "Engineering Journal on AI and Software Development",
+  "Read essays by Sumit Kumar on building production AI agents, evaluating LLM outputs, and using AI coding tools in software development.",
+  ),
+  alternates: { canonical: canonicalUrl("/blog"), types: { "application/rss+xml": canonicalUrl("/feed.xml") } },
 };
 
 export default function BlogPage() {

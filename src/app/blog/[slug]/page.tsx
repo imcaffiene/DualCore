@@ -47,12 +47,12 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: `${post.title} — 2xStudio Blog`,
+    title: post.title,
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: post.author, url: canonicalUrl("/about") }],
     openGraph: {
-      title: `${post.title} — 2xStudio Blog`,
+      title: post.title,
       description: post.description,
       images: [{ url: post.image ?? "https://www.2xstudio.in/og-image.png", width: 1200, height: 630, alt: post.title }],
       url: canonicalUrl(`/blog/${post.slug}`),
@@ -65,7 +65,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} — 2xStudio Blog`,
+      title: post.title,
       description: post.description,
       images: [post.image ?? "https://www.2xstudio.in/og-image.png"],
       creator: "@i_m_caffeine",

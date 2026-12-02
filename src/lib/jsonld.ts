@@ -16,7 +16,7 @@ export const organizationJsonLd = {
   email: "imcaffiene@gmail.com",
   description:
     "A two-person engineering studio specializing in production AI agents, automation systems, and complex full-stack applications.",
-  foundingDate: "2024-01-01",
+  foundingDate: "2024",
   numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
   logo: {
     "@type": "ImageObject",
@@ -31,25 +31,19 @@ export const organizationJsonLd = {
     availableLanguage: ["English", "Hindi"],
     areaServed: "Worldwide",
   },
-  sameAs: [
-    "https://x.com/i_m_caffeine",
-    "https://www.linkedin.com/in/shubhamsingh2135/",
-    "https://github.com/imcaffiene",
-  ],
 };
 
 // ── ProfessionalService (homepage) ──
 export function buildProfessionalServiceJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Service",
+    provider: { "@id": organizationJsonLd["@id"] },
     "@id": `${SITE_URL}#service`,
     name: "2xStudio — AI & Full-Stack Engineering Studio",
     url: SITE_URL,
     description:
-      "We engineer production AI agents, automation systems, and complex full-stack applications. Hire senior AI developers and full-stack engineers for your next project.",
-    email: "imcaffiene@gmail.com",
-    priceRange: "$$",
+      "Full-stack web development, iOS and Android development, AI agents, and workflow automation by Sumit Kumar and Shubham Singh.",
     areaServed: { "@type": "Place", name: "Worldwide" },
     serviceType: [
       "AI Agent Development",
@@ -101,23 +95,7 @@ export function buildProfessionalServiceJsonLd() {
         },
       ],
     },
-    founder: [
-      {
-        "@type": "Person",
-        name: "Sumit Kumar",
-        jobTitle: "Full-Stack Engineer & AI Architect",
-        sameAs: ["https://x.com/i_m_caffeine"],
-      },
-      {
-        "@type": "Person",
-        name: "Shubham Singh",
-        jobTitle: "Mobile Engineer — iOS & Android",
-        sameAs: ["https://www.linkedin.com/in/shubhamsingh2135/"],
-      },
-    ],
-    foundingDate: organizationJsonLd.foundingDate,
-    numberOfEmployees: organizationJsonLd.numberOfEmployees,
-    sameAs: organizationJsonLd.sameAs,
+
   };
 }
 
@@ -132,14 +110,6 @@ export function buildWebSiteJsonLd() {
     description:
       "AI agents, full-stack applications, and automation systems — engineered for production by a two-person studio.",
     publisher: { "@id": `${SITE_URL}#organization` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -235,7 +205,6 @@ export function buildCaseStudyJsonLd(project: {
     url: `${SITE_URL}/projects/${project.id}`,
     description: project.description,
     image: project.image,
-    datePublished: `${project.year}-01-01`,
     creator: { "@id": `${SITE_URL}#organization` },
     keywords: project.tags.join(", "),
     abstract: project.problem,
