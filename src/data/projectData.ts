@@ -296,7 +296,7 @@ export const projects: CaseStudy[] = [
     title: "Vetic - Pet Clinic & Grooming",
     description:
       "All-in-one pet healthcare app with vet booking, doorstep grooming, 3-hour food delivery, and digital health records for pet parents.",
-    tags: ["Flutter", "Firebass", "swift", "MixPanel"],
+    tags: ["Flutter", "Firebase", "Swift", "Mixpanel"],
     image:
       "https://res.cloudinary.com/dzzuo1ivo/image/upload/v1777454878/unnamed_1_x1d118.webp",
     category: "mobile",

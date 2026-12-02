@@ -198,25 +198,29 @@ export function buildBlogListJsonLd(posts?: Omit<BlogPost, "content">[]) {
   };
 }
 
+function xmlText(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
 export function buildRssXml(): string {
   const posts = getAllPosts();
   const items = posts
     .map(
       (p) => `
     <item>
-      <title><![CDATA[${p.title}]]></title>
-      <description><![CDATA[${p.description}]]></description>
+      <title>${xmlText(p.title)}</title>
+      <description>${xmlText(p.description)}</description>
       <link>${SITE_URL}/blog/${p.slug}</link>
       <guid isPermaLink="true">${SITE_URL}/blog/${p.slug}</guid>
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
-      <author>${p.author}</author>
-      ${p.keywords.map((k) => `<category>${k}</category>`).join("\n      ")}
+      <dc:creator>${xmlText(p.author)}</dc:creator>
+      ${p.keywords.map((k) => `<category>${xmlText(k)}</category>`).join("\n      ")}
     </item>`
     )
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>2xStudio Engineering Blog</title>
     <description>Engineering insights on building production AI agents, full-stack applications, and automation systems.</description>

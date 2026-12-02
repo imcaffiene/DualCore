@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -98,6 +99,23 @@ export default function RootLayout({
         {/* LLM/AI Crawler Discovery — llms.txt standard */}
         <link rel="llms" type="text/plain" href={`${SITE_URL}/llms.txt`} title="LLM-readable site index" />
         <link rel="llms-full" type="text/plain" href={`${SITE_URL}/llms-full.txt`} title="Full content for AI indexing" />
+        {process.env.NEXT_PUBLIC_GA_ID && process.env.NODE_ENV !== "development" && (
+          <Script id="ga-consent-default" strategy="beforeInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+
+              // Default everything to denied until user accepts
+              gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                wait_for_update: 500,
+              });
+            `}
+          </Script>
+        )}
         <JsonLd data={organizationJsonLd} />
       </head>
       <body suppressHydrationWarning>
@@ -105,7 +123,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <Analytics />
           <GoogleAnalytics />
-          <CookieBanner />
+          {process.env.NEXT_PUBLIC_GA_ID && process.env.NODE_ENV !== "development" && <CookieBanner />}
           <SpeedInsights />
         </Suspense>
       </body>

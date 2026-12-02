@@ -164,7 +164,14 @@ export function Contact() {
                   const name = form.name.trim();
                   const email = form.email.trim();
                   const message = form.message.trim();
-                  if (!name || !email || !message) return;
+                  if (!name || !message) {
+                    const field = e.currentTarget.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+                      name ? "#contact-message" : "#contact-name"
+                    );
+                    field?.setCustomValidity(name ? "Enter your project details." : "Enter your name.");
+                    field?.reportValidity();
+                    return;
+                  }
                   setFormState("submitting");
                   try {
                     const res = await fetch("/api/contact", {
@@ -202,7 +209,11 @@ export function Contact() {
                       placeholder="name"
                       style={inputStyle}
                       value={form.name}
-                      onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                      onChange={e => {
+                      e.target.setCustomValidity("");
+                      const value = e.target.value;
+                      setForm(f => ({ ...f, name: value }));
+                    }}
                       onFocus={focusField}
                       onBlur={blurGray}
                     />
@@ -274,7 +285,11 @@ export function Contact() {
                     placeholder="What are you building, and why is it hard?"
                     style={{ ...inputStyle, resize: "vertical", paddingTop: 10 }}
                     value={form.message}
-                    onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+                    onChange={e => {
+                      e.target.setCustomValidity("");
+                      const value = e.target.value;
+                      setForm(f => ({ ...f, message: value }));
+                    }}
                     onFocus={focusField}
                     onBlur={blurGray}
                   />

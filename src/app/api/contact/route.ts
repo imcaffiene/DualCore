@@ -30,23 +30,26 @@ function escapeHtml(value: string) {
 
 export async function POST(req: Request) {
   try {
-    const { apiKey, fromEmail, fromName, recipientEmail } = getBrevoConfig();
-    const body = await req.json();
-    const { name, email, phone, projectType, message } = body;
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Expected a contact form." }, { status: 400 });
+    }
 
-    const safeName = String(name || "").trim();
-    const safeEmail = String(email || "").trim();
-    const safePhone = String(phone || "").trim();
-    const safeProjectType = String(projectType || "").trim() || "Not specified";
-    const safeMessage = String(message || "").trim();
+    const field = (value: unknown) => typeof value === "string" ? value.trim() : "";
+    const safeName = field(body.name);
+    const safeEmail = field(body.email);
+    const safePhone = field(body.phone);
+    const safeProjectType = field(body.projectType) || "Not specified";
+    const safeMessage = field(body.message);
 
-    if (!safeName || !safeEmail || !safeMessage) {
+    if (!safeName || !safeMessage || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
       return NextResponse.json(
-        { error: "Name, email and message are required." },
+        { error: "Enter your name, a valid email address, and a message." },
         { status: 400 },
       );
     }
 
+    const { apiKey, fromEmail, fromName, recipientEmail } = getBrevoConfig();
     const html = `
       <div style="font-family:system-ui,sans-serif;max-width:600px;margin:0 auto;color:#111;">
         <h2 style="margin-bottom:4px;">New project inquiry</h2>
