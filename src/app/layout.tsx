@@ -96,7 +96,6 @@ export default function RootLayout({
           title="2xStudio Engineering Blog"
           href={`${SITE_URL}/feed.xml`}
         />
-        {/* LLM/AI Crawler Discovery — llms.txt standard */}
         <link rel="llms" type="text/plain" href={`${SITE_URL}/llms.txt`} title="LLM-readable site index" />
         <link rel="llms-full" type="text/plain" href={`${SITE_URL}/llms-full.txt`} title="Full content for AI indexing" />
         {process.env.NEXT_PUBLIC_GA_ID && process.env.NODE_ENV !== "development" && (

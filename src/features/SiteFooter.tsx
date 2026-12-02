@@ -99,6 +99,7 @@ export function SiteFooter() {
                   Contact
                 </NavLink>
               </li>
+              <li><a href="/llms.txt" className="hover:underline">Plain-text site guide</a></li>
             </FooterCol>
 
             <FooterCol label="Connect">

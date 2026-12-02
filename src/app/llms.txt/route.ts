@@ -1,65 +1,32 @@
 import { getAllPosts } from "@/lib/blog";
 import { projects } from "@/data/projectData";
 
-const SITE_URL = "https://www.2xstudio.in";
+import { SITE_URL } from "@/lib/seo";
+import { studioOverview } from "@/lib/site-guide";
+
+export const dynamic = "force-static";
 
 export async function GET() {
   const posts = getAllPosts();
 
-  const content = `# 2xStudio
+  const content = `${studioOverview()}
 
-> 2xStudio is a two-person software engineering studio specializing in production AI agents, automation systems, full-stack web applications, and cross-platform mobile apps. Founded in 2024 and available for new client projects worldwide.
+## Portfolio
 
-## About
+[All case studies](${SITE_URL}/projects)
 
-2xStudio was founded by Sumit Kumar (Full-Stack Engineer & AI Architect) and Shubham Singh (Mobile Engineer, iOS & Android). We work directly with clients — no agencies, no middlemen, no juniors. Every project is handled end-to-end by senior engineers who have shipped complex systems in production.
+${projects.map(p => `- [${p.title}](${SITE_URL}/projects/${p.id}) — ${p.description}`).join("\n")}
 
-We are based in India and serve clients globally. Our typical clients are startups, founders, and product teams who need a reliable engineering partner to build and ship fast.
+## Engineering journal
 
-Contact: imcaffiene@gmail.com
-Twitter: https://x.com/i_m_caffeine
-LinkedIn: https://www.linkedin.com/in/shubhamsingh2135/
+[Journal index](${SITE_URL}/blog)
 
-## Services
+${posts.map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}) — ${p.description}`).join("\n")}
 
-- **AI Agent Development** — Multi-agent systems, tool-calling pipelines, RAG architectures, autonomous workflows using OpenAI, Anthropic Claude, and Google Gemini
-- **Full-Stack Web Development** — SaaS platforms, dashboards, and data-heavy applications using Next.js, TypeScript, Node.js, PostgreSQL
-- **Mobile App Development** — Cross-platform iOS and Android apps with Flutter, Swift, and Kotlin — from zero to App Store
-- **Workflow Automation** — Visual workflow builders, BullMQ queues, webhook processing, background job engines
-- **LLM Integration** — Embedding AI capabilities into existing products, RAG systems, fine-tuning pipelines
+## Further reading
 
-## Team
-
-### Sumit Kumar — Full-Stack Engineer & AI Architect
-Builds complex full-stack applications and production AI agent systems. Expertise in multi-tenant SaaS platforms, automation engines, and LLM pipelines. Available on Twitter at https://x.com/i_m_caffeine
-
-### Shubham Singh — Mobile Engineer (iOS & Android)
-Ships cross-platform mobile apps from zero to App Store and Play Store. Full mobile stack — architecture, native APIs, performance optimization. Available on LinkedIn at https://www.linkedin.com/in/shubhamsingh2135/
-
-## Pages
-
-- [Home](${SITE_URL}/): Agency overview, services, and contact form
-- [About](${SITE_URL}/about): Team profiles, expertise, and studio story
-- [Blog](${SITE_URL}/blog): Engineering insights on AI agents, automation, and full-stack development
-- [Projects / Portfolio](${SITE_URL}/projects): Case studies with tech stacks, architecture decisions, and measurable outcomes
-
-## Blog Posts
-
-${posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description} — Tags: ${p.tags.join(", ")}`).join("\n")}
-
-## Portfolio / Case Studies
-
-${projects.map((p) => `- [${p.title}](${SITE_URL}/projects/${p.id}): ${p.description}`).join("\n")}
-
-## Technical Stack (What We Build With)
-
-**Frontend:** Next.js, React, TypeScript, Tailwind CSS, Framer Motion
-**Backend:** Node.js, Bun, tRPC, REST, GraphQL
-**AI/ML:** OpenAI GPT-4o, Anthropic Claude, Google Gemini, LangChain, Vercel AI SDK, pgvector, RAG
-**Databases:** PostgreSQL, Redis, Upstash, Supabase, MongoDB
-**Mobile:** Flutter, Swift, SwiftUI, Kotlin, Jetpack Compose, React Native
-**Infrastructure:** Vercel, AWS, Docker, BullMQ, Cloudinary
-**Automation:** n8n, custom pipelines, webhook orchestration, BullMQ
+- [Full plain-text edition](${SITE_URL}/llms-full.txt) — case studies and journal articles in one file.
+- [Sitemap](${SITE_URL}/sitemap.xml) — canonical page URLs.
 
 ## Licensing & Usage
 

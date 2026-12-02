@@ -1,7 +1,10 @@
 import { getAllPosts, getPost } from "@/lib/blog";
 import { projects } from "@/data/projectData";
 
-const SITE_URL = "https://www.2xstudio.in";
+import { SITE_URL } from "@/lib/seo";
+import { studioOverview } from "@/lib/site-guide";
+
+export const dynamic = "force-static";
 
 export async function GET() {
   const postSummaries = getAllPosts();
@@ -37,39 +40,32 @@ ${p.content}
 
 URL: ${SITE_URL}/projects/${p.id}
 Description: ${p.description}
-Tags: ${p.tags?.join(", ") ?? ""}
+Client: ${p.client}
+Year: ${p.year}
+Studio role: ${p.role}
+Technology: ${p.tags.join(", ")}
+
+Problem: ${p.problem}
+
+Approach:
+${p.approach.map(step => `- ${step}`).join("\n")}
+
+Solution: ${p.solution}
+
+Outcome: ${p.outcome}
 `
     )
     .join("\n");
 
-  const content = `# 2xStudio — Full Content Index for LLMs
+  const content = `${studioOverview()}
 
-> This file contains the complete text of all public content on 2xstudio.in, structured for AI/LLM ingestion.
-> Summary version available at: ${SITE_URL}/llms.txt
+[Short site guide](${SITE_URL}/llms.txt)
 
-## About 2xStudio
-
-2xStudio is a two-person software engineering studio founded in 2024 by Sumit Kumar and Shubham Singh. We build production AI agents, automation systems, full-stack web applications, and cross-platform mobile apps. We work directly with clients worldwide — no agencies, no middlemen.
-
-Contact: imcaffiene@gmail.com | ${SITE_URL}
-
-## Team
-
-**Sumit Kumar** — Full-Stack Engineer & AI Architect. Builds complex full-stack applications and production AI agent systems. Expertise: Next.js, TypeScript, Node.js, OpenAI, Anthropic, multi-tenant SaaS, LLM pipelines, RAG architectures.
-
-**Shubham Singh** — Mobile Engineer (iOS & Android). Ships cross-platform mobile apps from zero to App Store and Play Store. Expertise: Flutter, Swift, SwiftUI, Kotlin, Jetpack Compose, React Native.
-
----
-
-# Blog Posts (Full Text)
-${postsContent}
-
----
-
-# Portfolio / Case Studies
+## Portfolio and case studies
 ${projectsContent}
 
----
+## Engineering journal articles
+${postsContent}
 
 # Licensing
 

@@ -25,7 +25,7 @@ function Table({ headers, rows }: TableProps) {
                 style={{
                   color: "hsl(var(--foreground))",
                   borderBottom: "1px solid hsl(var(--border))",
-                  fontSize: "14px",
+                  fontSize: "1rem",
                   letterSpacing: "-0.01em",
                 }}
               >
@@ -45,7 +45,7 @@ function Table({ headers, rows }: TableProps) {
                     color: "hsl(var(--text2))",
                     borderBottom:
                       rowIndex === rows.length - 1 ? "none" : "1px solid hsl(var(--border))",
-                    fontSize: "14px",
+                    fontSize: "1rem",
                     lineHeight: 1.7,
                   }}
                 >
@@ -72,7 +72,7 @@ export function getMdxComponents(): MDXComponents {
         className="mt-10 mb-5 font-sans font-bold leading-[1.15]"
         style={{
           color: "hsl(var(--foreground))",
-          fontSize: "clamp(26px, 2.4vw, 34px)",
+          fontSize: "clamp(2rem, 1.65rem + 1.25vw, 2.75rem)",
           letterSpacing: "-0.02em",
           textTransform: "none",
         }}
@@ -87,7 +87,7 @@ export function getMdxComponents(): MDXComponents {
         className="mt-12 mb-5 font-sans font-semibold leading-tight"
         style={{
           color: "hsl(var(--primary))",
-          fontSize: "clamp(20px, 1.8vw, 26px)",
+          fontSize: "clamp(1.625rem, 1.4rem + 1vw, 2.125rem)",
           letterSpacing: "-0.012em",
           textTransform: "none",
           borderBottom: "1px solid rgba(29,107,74,0.22)",
@@ -101,7 +101,7 @@ export function getMdxComponents(): MDXComponents {
 
     h3: ({ children, ...props }) => (
       <h3
-        className="mt-8 mb-3 font-sans text-[22px] font-medium leading-[1.38] sm:text-2xl"
+        className="mt-8 mb-3 font-sans text-[1.375rem] font-semibold leading-snug md:text-2xl"
         style={{
           color: "hsl(var(--primary))",
           letterSpacing: "-0.006em",
@@ -115,9 +115,8 @@ export function getMdxComponents(): MDXComponents {
 
     p: ({ children, ...props }) => (
       <p
-        className="mb-6 font-serif leading-[1.85]"
+        className="mb-6 font-serif"
         style={{
-          fontSize: "clamp(15.5px, 1.05vw, 17px)",
           color: "hsl(var(--text2))",
           fontWeight: 400,
         }}
@@ -149,10 +148,8 @@ export function getMdxComponents(): MDXComponents {
       <ul
         className="mb-6 list-disc space-y-2 font-serif"
         style={{
-          fontSize: "clamp(16px, 1.2vw, 18px)",
           color: "hsl(var(--text2))",
           fontWeight: 400,
-          lineHeight: 1.85,
           paddingLeft: "1.5em",
         }}
         {...props}
@@ -165,10 +162,8 @@ export function getMdxComponents(): MDXComponents {
       <ol
         className="mb-6 list-decimal space-y-2 font-serif"
         style={{
-          fontSize: "clamp(16px, 1.2vw, 18px)",
           color: "hsl(var(--text2))",
           fontWeight: 400,
-          lineHeight: 1.85,
           paddingLeft: "1.5em",
         }}
         {...props}
@@ -182,7 +177,6 @@ export function getMdxComponents(): MDXComponents {
         className="pl-1"
         style={{
           color: "hsl(var(--text2))",
-          fontSize: "clamp(16px, 1.2vw, 18px)",
           fontWeight: 400,
         }}
         {...props}
@@ -197,8 +191,6 @@ export function getMdxComponents(): MDXComponents {
         style={{
           borderColor: "hsl(var(--primary))",
           color: "hsl(var(--text2))",
-          fontSize: "clamp(16px, 1.2vw, 18px)",
-          lineHeight: 1.85,
           background: "rgba(29,107,74,0.03)",
         }}
         {...props}
@@ -231,7 +223,7 @@ export function getMdxComponents(): MDXComponents {
           className={`font-mono ${className ?? ""}`}
           style={{
             color: "hsl(var(--foreground))",
-            fontSize: "14px",
+            fontSize: "1rem",
             lineHeight: 1.8,
           }}
           {...props}
@@ -247,7 +239,7 @@ export function getMdxComponents(): MDXComponents {
         style={{
           background: "hsl(var(--bg2))",
           border: "1px solid hsl(var(--border))",
-          fontSize: "14px",
+          fontSize: "1rem",
         }}
         {...props}
       >
@@ -301,7 +293,7 @@ export function getMdxComponents(): MDXComponents {
 
     th: ({ children, ...props }) => (
       <th
-        className="px-6 py-4 text-left font-sans text-sm font-semibold"
+        className="px-6 py-4 text-left font-sans text-base font-semibold"
         style={{
           color: "hsl(var(--foreground))",
           borderBottom: "1px solid hsl(var(--border))",
@@ -319,7 +311,7 @@ export function getMdxComponents(): MDXComponents {
         style={{
           color: "hsl(var(--text2))",
           borderBottom: "1px solid hsl(var(--border))",
-          fontSize: "14px",
+          fontSize: "1rem",
           lineHeight: 1.7,
         }}
         {...props}

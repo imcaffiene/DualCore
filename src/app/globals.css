@@ -253,7 +253,7 @@ button,
 .hero-metrics { display: grid; grid-template-columns: repeat(4, 1fr); padding: 25px 0 29px; border-block-start: 1px solid hsl(var(--border)); }
 .hero-metrics div { display: flex; flex-direction: column-reverse; gap: 3px; border-left: 1px solid hsl(var(--border)); padding-left: 16%; }
 .hero-metrics div:first-child { padding-left: 0; border: 0; }
-.hero-metrics dt, .service-line small, .project-grid small, .team-grid small, .journal-list small { font-size: 13px; color: hsl(var(--text2)); }
+.hero-metrics dt, .service-line small, .project-grid small, .team-grid small { font-size: 13px; color: hsl(var(--text2)); }
 .hero-metrics dd { font-size: clamp(26px,3vw,44px); font-weight: 510; line-height: 1.12; letter-spacing: -.035em; }
 .studio-section, .process-section { padding-block: clamp(52px,6vw,96px); }
 .split-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
@@ -293,6 +293,11 @@ button,
 .team-grid h2 { text-transform: capitalize; }
 .team-skills { font-size:14px; }
 .journal-list { margin-bottom: 24px; }
+.journal-list h2 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 600; }
+.journal-list p, .journal-prose { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); }
+.journal-list small { font-size: .9375rem; color: hsl(var(--text2)); }
+.journal-prose { max-width: 68ch; margin-inline: auto; font-family: var(--font-serif-custom); line-height: 1.7; overflow-wrap: break-word; }
+.journal-prose pre { overflow-wrap: normal; }
 .journal-list a { display:grid; grid-template-columns: .45fr 1.5fr auto; gap: 5%; padding: 32px 0; border-block-start: 1px solid hsl(var(--border)); }
 .journal-time { display:block; }
 .journal-list a:last-child { border-bottom: 1px solid hsl(var(--border)); }
