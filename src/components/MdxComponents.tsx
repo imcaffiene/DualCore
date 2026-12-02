@@ -83,34 +83,11 @@ export function getMdxComponents(): MDXComponents {
     ),
 
     h2: ({ children, ...props }) => (
-      <h2
-        className="mt-12 mb-5 font-sans font-semibold leading-tight"
-        style={{
-          color: "hsl(var(--primary))",
-          fontSize: "clamp(1.625rem, 1.4rem + 1vw, 2.125rem)",
-          letterSpacing: "-0.012em",
-          textTransform: "none",
-          borderBottom: "1px solid rgba(29,107,74,0.22)",
-          paddingBottom: "10px",
-        }}
-        {...props}
-      >
-        {children}
-      </h2>
+      <h2 className="mt-10 mb-3" {...props}>{children}</h2>
     ),
 
     h3: ({ children, ...props }) => (
-      <h3
-        className="mt-8 mb-3 font-sans text-[1.375rem] font-semibold leading-snug md:text-2xl"
-        style={{
-          color: "hsl(var(--primary))",
-          letterSpacing: "-0.006em",
-          textTransform: "none",
-        }}
-        {...props}
-      >
-        {children}
-      </h3>
+      <h3 className="mt-7 mb-2" {...props}>{children}</h3>
     ),
 
     p: ({ children, ...props }) => (
