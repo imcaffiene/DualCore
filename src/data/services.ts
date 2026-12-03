@@ -2,25 +2,25 @@ export const services = [
   {
     num: "01",
     title: "Full-stack web development",
-    desc: "We build SaaS products with customer accounts, billing, and reporting. For DMFlow, that included a queue to deliver Instagram messages.",
+    desc: "We build the parts of a SaaS product that customers use every day, from account setup and billing to dashboards that show how their business is doing.",
     tags: ["SaaS", "Real-time", "Multi-tenant"],
   },
   {
     num: "02",
     title: "AI agent development",
-    desc: "We connect language models to your data and tools so an agent can retrieve information and act on it inside your product.",
+    desc: "We build agents that can look up an answer in your documents or call a tool to complete a task inside your app.",
     tags: ["LangGraph", "RAG", "Orchestration"],
   },
   {
     num: "03",
     title: "Workflow automation",
-    desc: "We connect the tools your team already uses. In Nodebase, operators can route a Stripe event to Slack or send a form response to an AI summarizer.",
+    desc: "We connect the tools your team already uses. A payment can trigger a Slack update, or a form submission can become a summary for the person reviewing it.",
     tags: ["Workflows", "Integrations", "Triggers"],
   },
   {
     num: "04",
     title: "Mobile app development",
-    desc: "We build iOS and Android apps. Fridge AI uses a phone camera to identify ingredients and suggest recipes.",
+    desc: "We build apps for iOS and Android, including features that use the phone’s camera or work offline. We also handle submission to both stores.",
     tags: ["Flutter", "iOS", "Android"],
   },
   {

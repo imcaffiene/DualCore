@@ -3,9 +3,23 @@
 import { useState } from "react";
 import { CharButton } from "@/components/ui/CharButton";
 
+const studioEmail = "imcaffiene@gmail.com";
+
 export function Contact() {
   const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [form, setForm] = useState({ name: "", email: "", phone: "", projectType: "", message: "" });
+  function emailDraft() {
+    const subject = form.projectType ? `Project inquiry: ${form.projectType}` : "Project inquiry";
+    const body = [
+      form.message.trim(),
+      "",
+      form.name.trim(),
+      form.email.trim(),
+      form.phone.trim(),
+    ].join("\n").trim();
+    return `mailto:${studioEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   const inputStyle = {
     background: "transparent",
     borderBottom: "1px solid hsl(var(--border2))",
@@ -41,8 +55,8 @@ export function Contact() {
             {[
               {
                 label: "Direct email",
-                value: "imcaffiene@gmail.com",
-                href: "mailto:imcaffiene@gmail.com",
+                value: studioEmail,
+                href: `mailto:${studioEmail}`,
               },
               {
                 label: "Response time",
@@ -99,7 +113,7 @@ export function Contact() {
                 className="text-sm leading-[1.8] font-sans max-w-sm"
                 style={{ color: "hsl(var(--text3))", fontWeight: 300 }}
               >
-                {"We don't take every project. We take the right ones — complex, ambitious, worth building well. If that's yours, reach out."}
+                A rough idea is enough to start. Tell us who will use the product, what they need to do, and any deadline you’re working toward.
               </p>
             </div>
           </div>
@@ -140,20 +154,21 @@ export function Contact() {
                   className="font-display leading-none"
                   style={{ fontSize: "clamp(60px, 7vw, 96px)", color: "hsl(var(--destructive))" }}
                 >
-                  ERROR.
+                  Send failed.
                 </div>
                 <p
                   className="text-base leading-relaxed font-sans max-w-sm"
                   style={{ color: "hsl(var(--text2))", fontWeight: 300 }}
                 >
-                  Something went wrong. Please try again or email us directly.
+                  We couldn’t confirm your submission. You can open your inquiry as a draft addressed to {studioEmail} and send it from your email app.
+                  {" "}<a href={emailDraft()} className="underline underline-offset-4">Open email draft</a>
                 </p>
                 <CharButton
                   variant="ghost"
                   onClick={() => setFormState("idle")}
                   className="self-start mt-4"
                 >
-                  Try again →
+                  Return to form →
                 </CharButton>
               </div>
             ) : (
@@ -282,7 +297,7 @@ export function Contact() {
                     id="contact-message"
                     required
                     rows={4}
-                    placeholder="What are you building, and why is it hard?"
+                    placeholder="For example, our dispatch team assigns jobs in a spreadsheet. We’d like drivers to see their assignments on their phones."
                     style={{ ...inputStyle, resize: "vertical", paddingTop: 10 }}
                     value={form.message}
                     onChange={e => {

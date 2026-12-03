@@ -19,9 +19,9 @@ export const metadata: Metadata = pageMetadata(
 );
 
 const featuredWork = [
-  { id: "dmflow-instagram-automation", name: "DMFlow", detail: "Instagram messaging and automation for creators" },
-  { id: "nodebase-automation", name: "Nodebase", detail: "A visual workflow builder for operations teams" },
-  { id: "fridge-ai", name: "Fridge AI", detail: "An iOS and Android app that turns fridge photos into recipes" },
+  { id: "dmflow-instagram-automation", name: "DMFlow", detail: "Creators choose a keyword and a reply. DMFlow sends the Instagram DM when someone comments." },
+  { id: "nodebase-automation", name: "Nodebase", detail: "Operations teams connect triggers and actions on a canvas, then run the workflow themselves." },
+  { id: "fridge-ai", name: "Fridge AI", detail: "Take a photo of what’s in your fridge and get recipes you can make with those ingredients." },
 ];
 
 export default function HomePage() {
@@ -32,6 +32,8 @@ export default function HomePage() {
       <Navigation />
 
       <Hero />
+      <Services />
+      <WhyUs />
 
       <section id="selected-work" className="studio-wrap studio-section selected-work">
         <div className="split-heading">
@@ -46,8 +48,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <Services />
-      <WhyUs />
       <Contact />
 
       <SiteFooter />
