@@ -1,0 +1,446 @@
+---
+title: "The Internet Has a Quantum Problem"
+description: "How quantum computing changes digital trust, why encrypted data can be at risk today, and how post-quantum key exchange and signatures work."
+date: "2026-12-04"
+tags: ["Cryptography", "Security", "Software Engineering"]
+keywords:
+  [
+    "post-quantum cryptography",
+    "quantum computing",
+    "harvest now decrypt later",
+    "lattice-based cryptography",
+    "ML-KEM",
+  ]
+author: "Sumit Kumar"
+authorRole: "Full-Stack Engineer & AI Architect"
+---
+
+The internet is built on a mathematical assumption: some problems are easy to create but extremely difficult to reverse. Every time you open a website, authenticate an API request, transfer money, connect to a remote server, or sign a blockchain transaction, you rely on some form of this assumption.
+
+For decades, it has worked remarkably well. Quantum computing threatens to change that.
+
+The interesting part is that the internet does not need to be broken today for the threat to become relevant today. Information encrypted right now could potentially be decrypted years into the future. This is where Post-Quantum Cryptography (PQC) enters the picture.
+
+## The mathematical foundation of digital trust
+
+Modern cryptography relies heavily on computational asymmetry.
+
+Consider multiplying two prime numbers:
+
+```text
+61 × 53 = 3233
+```
+
+Multiplication is straightforward. Finding the original prime factors from their product is comparatively harder as the numbers become sufficiently large.
+
+RSA relies on this computational difficulty at a much larger scale.
+
+Elliptic Curve Cryptography (ECC), on the other hand, relies on the difficulty of the elliptic curve discrete logarithm problem.
+
+These mathematical problems underpin much of our digital infrastructure.
+
+| Algorithm      | Mathematical foundation            | Common applications         |
+| -------------- | ---------------------------------- | --------------------------- |
+| RSA            | Integer factorization              | Certificates and signatures |
+| ECC            | Elliptic curve discrete logarithms | TLS, wallets and signatures |
+| Diffie-Hellman | Discrete logarithms                | Key exchange                |
+| AES            | Symmetric cryptography             | Data encryption             |
+| SHA-256        | Cryptographic hashing              | Data integrity              |
+
+The security of public-key cryptography does not necessarily come from these problems being impossible to solve. It comes from them being computationally impractical to solve with known classical algorithms.
+
+Quantum computing changes that computational model.
+
+## Why quantum computing changes the equation
+
+Classical computers process information using bits. Quantum computers use qubits and exploit quantum properties such as superposition, interference and entanglement.
+
+But quantum computers are not simply faster classical computers.
+
+Their advantage comes from using different computational approaches for particular classes of problems.
+
+Two quantum algorithms are particularly relevant to cryptography.
+
+### Shor's algorithm
+
+Introduced by Peter Shor in 1994, Shor's algorithm can theoretically solve integer factorization and discrete logarithm problems in polynomial time on a sufficiently capable quantum computer.
+
+This directly threatens:
+
+- RSA
+- Elliptic Curve Cryptography
+- Traditional Diffie-Hellman
+- ECDSA
+- EdDSA
+
+A sufficiently large, fault-tolerant quantum computer could potentially recover private keys from corresponding public information.
+
+The consequences extend beyond decrypting messages. They include forging digital signatures, impersonating servers and compromising systems that depend on cryptographic identity.
+
+### Grover's algorithm
+
+Grover's algorithm provides a quadratic speedup for unstructured search problems.
+
+Unlike Shor's algorithm, it does not fundamentally destroy symmetric cryptography. Instead, it reduces the theoretical computational effort required for brute-force attacks.
+
+This is one reason AES-256 remains an important option for long-term security.
+
+Not all cryptography faces the same quantum threat.
+
+[ADD IMAGE 02 — Shor’s algorithm vs Grover’s algorithm]
+
+
+## Harvest now, decrypt later
+
+One of the most concerning aspects of quantum computing is that attackers do not necessarily need a powerful quantum computer today.
+
+They only need storage.
+
+Consider the following scenario:
+
+```text
+Today
+  │
+  ├── Sensitive information is transmitted
+  ├── An attacker captures encrypted traffic
+  └── The ciphertext is stored
+           │
+           ▼
+      Years later
+           │
+  ├── Cryptographically relevant quantum computers emerge
+  ├── Vulnerable key exchange is compromised
+  └── Previously captured data is decrypted
+```
+
+This attack model is known as Harvest Now, Decrypt Later (HNDL).
+
+For ordinary information, the consequences might be limited. But some information must remain confidential for decades:
+
+- Government intelligence
+- Medical records
+- Financial information
+- Intellectual property
+- Corporate research
+- Personal identity records
+
+A system can be secure against today's computational capabilities while failing to provide adequate long-term confidentiality.
+
+This introduces an uncomfortable engineering question:
+
+**Will the data we encrypt today still be secure when the technology used to attack it changes?**
+
+That question makes post-quantum cryptography a present-day engineering concern rather than a purely theoretical future problem.
+
+## What exactly is post-quantum cryptography?
+
+Post-Quantum Cryptography refers to cryptographic algorithms designed to resist attacks from both classical and quantum computers.
+
+Despite the name, these algorithms do not require quantum hardware.
+
+They run on conventional servers, laptops, mobile devices and other classical computing systems.
+
+Instead of relying on integer factorization or discrete logarithms, they use mathematical constructions for which no efficient quantum attacks are currently known.
+
+Some of the major approaches include:
+
+| Approach      | Security foundation                                   |
+| ------------- | ----------------------------------------------------- |
+| Lattice-based | Hard mathematical problems involving lattices         |
+| Hash-based    | Security properties of cryptographic hash functions   |
+| Code-based    | Difficulty of decoding certain error-correcting codes |
+| Multivariate  | Difficulty of solving systems of polynomial equations |
+
+Lattice-based cryptography has emerged as one of the leading approaches for general-purpose post-quantum systems.
+
+However, mathematical diversity matters. Depending entirely on one family of problems could introduce another systemic dependency.
+
+Quantum-resistant does not mean mathematically proven to be unbreakable. It means resistant to currently known practical attacks under specific security assumptions.
+
+## Understanding lattice-based cryptography
+
+A lattice is a mathematical structure consisting of regularly arranged points in a multidimensional space.
+
+In two dimensions, it resembles a grid:
+
+```text
+•    •    •    •    •
+
+•    •    •    •    •
+
+•    •    ×    •    •
+
+•    •    •    •    •
+
+•    •    •    •    •
+```
+
+Now imagine a related mathematical problem in hundreds of dimensions.
+
+Given particular information about the lattice, finding certain vectors or recovering hidden values can become computationally difficult.
+
+One important construction is Learning With Errors (LWE).
+
+A simplified representation is:
+
+```text
+b = As + e mod q
+```
+
+Where:
+
+- A represents a public matrix.
+- s represents a secret vector.
+- e represents a small error vector.
+- q represents a modulus.
+- b represents the resulting public information.
+
+Without the error term, the system can generally be approached using ordinary linear algebra.
+
+Introducing carefully structured mathematical noise makes recovering the secret substantially harder for suitable parameters.
+
+Modern algorithms such as ML-KEM rely on related module-lattice problems.
+
+The important distinction is that no efficient quantum algorithm is currently known that solves the relevant problems in a way that breaks the standardized parameter sets.
+
+## The new cryptographic standards
+
+In August 2024, the National Institute of Standards and Technology (NIST) finalized its first three post-quantum cryptography standards following years of international research and evaluation.
+
+| Standard | Algorithm                      | Purpose            |
+| -------- | ------------------------------ | ------------------ |
+| FIPS 203 | ML-KEM, derived from Kyber     | Key establishment  |
+| FIPS 204 | ML-DSA, derived from Dilithium | Digital signatures |
+| FIPS 205 | SLH-DSA, derived from SPHINCS+ | Digital signatures |
+
+### ML-KEM
+
+Module-Lattice-Based Key-Encapsulation Mechanism enables two parties to establish a shared secret over an untrusted communication channel.
+
+That shared secret can then be used to derive symmetric encryption keys.
+
+This is particularly relevant to TLS, VPNs and secure messaging protocols.
+
+### ML-DSA
+
+Module-Lattice-Based Digital Signature Algorithm provides mechanisms for verifying authenticity and integrity.
+
+Its applications include software distribution, authentication, certificate infrastructure and signed documents.
+
+### SLH-DSA
+
+Stateless Hash-Based Digital Signature Algorithm provides an alternative approach based on hash functions rather than lattices.
+
+It offers mathematical diversity, although its signatures can be significantly larger.
+
+Additional algorithms, including the code-based HQC key-encapsulation mechanism, are also part of NIST's continuing standardization effort.
+
+The objective is not merely to replace RSA with another algorithm. It is to build a cryptographic ecosystem capable of adapting as our understanding of computational security evolves.
+
+## How a post-quantum key exchange works
+
+A Key Encapsulation Mechanism, or KEM, consists of three fundamental operations.
+
+```text
+KeyGen()            → publicKey, privateKey
+
+Encaps(publicKey)   → ciphertext, sharedSecret
+
+Decaps(privateKey,
+       ciphertext)  → sharedSecret
+```
+
+Consider two parties, Alice and Bob.
+
+Alice generates a public and private key pair and sends her public key to Bob.
+
+Bob uses the public key to generate a shared secret and an encapsulated ciphertext. He sends the ciphertext back to Alice.
+
+Alice uses her private key to recover the same shared secret.
+
+Both parties can now derive symmetric encryption keys without transmitting the shared secret directly.
+
+```text
+Alice                              Bob
+  │                                 │
+  ├────── Public key ──────────────►│
+  │                                 │
+  │                         Encapsulation
+  │                                 │
+  │◄────── Ciphertext ──────────────┤
+  │                                 │
+Decapsulation                       │
+  │                                 │
+  ▼                                 ▼
+Shared secret                   Shared secret
+```
+
+This mechanism establishes a secret but does not independently authenticate the participants. Production protocols must also provide authentication and protect the complete exchange.
+
+PQC changes how we establish trust. It does not eliminate the other requirements of secure protocol design.
+
+## Hybrid cryptography: migrating without breaking the internet
+
+Replacing decades of cryptographic infrastructure overnight is unrealistic.
+
+Existing systems involve millions of applications, devices, certificates, libraries, hardware modules and network protocols.
+
+One practical transition strategy is hybrid cryptography.
+
+Instead of immediately abandoning classical algorithms, a hybrid key exchange combines a conventional mechanism with a post-quantum mechanism.
+
+For example:
+
+```text
+Classical key agreement: X25519
+
+Post-quantum KEM:        ML-KEM-768
+
+              │
+              ▼
+    Protocol-defined key derivation
+              │
+              ▼
+       Session encryption keys
+```
+
+When correctly designed, the hybrid approach can preserve confidentiality even if one of its component mechanisms is subsequently compromised.
+
+Cloudflare, for example, supports the X25519MLKEM768 hybrid key agreement.
+
+This is not simply a theoretical cryptographic experiment. Post-quantum mechanisms are already entering real network infrastructure.
+
+However, introducing hybrid key establishment does not automatically make every part of a system quantum-resistant. Authentication, certificate chains, digital signatures and other cryptographic dependencies must also be considered.
+
+## The engineering trade-offs nobody should ignore
+
+Post-quantum cryptography introduces practical costs.
+
+Consider the public key sizes of two key-establishment mechanisms:
+
+| Mechanism   | Public key size |
+| ----------- | --------------: |
+| X25519      |        32 bytes |
+| ML-KEM-512  |       800 bytes |
+| ML-KEM-768  |     1,184 bytes |
+| ML-KEM-1024 |     1,568 bytes |
+
+These mechanisms have different security assumptions and parameter categories, so the table is a comparison of their wire sizes rather than a direct equivalence of security.
+
+Larger keys and cryptographic messages can affect network handshakes, bandwidth consumption, packet fragmentation and memory-constrained environments.
+
+For a small application, these differences may appear insignificant.
+
+At the scale of millions of connections, distributed services or embedded devices, they become architecture decisions.
+
+Engineering teams must evaluate:
+
+- Handshake latency and network overhead.
+- CPU and memory consumption.
+- Backward compatibility.
+- Certificate and signature sizes.
+- Hardware security module support.
+- Side-channel resistance.
+- Failure handling and downgrade protection.
+
+A theoretically secure algorithm can still produce an insecure system when implemented incorrectly.
+
+Cryptographic security is a property of the complete system, not just the algorithm.
+
+## What this means for blockchain
+
+Blockchain systems deserve particular attention because many of them depend on elliptic curve digital signatures.
+
+Bitcoin uses elliptic curve signatures based on secp256k1. Ethereum also relies heavily on secp256k1 for transaction authentication, while Solana uses Ed25519.
+
+A sufficiently capable quantum computer could threaten these signature schemes when the relevant public keys are available.
+
+This creates several architectural challenges:
+
+- Protecting existing wallet identities.
+- Migrating signature verification mechanisms.
+- Handling dormant accounts.
+- Maintaining consensus compatibility.
+- Managing larger transaction signatures.
+
+It is important to distinguish between signatures and hashing.
+
+A quantum attack against elliptic curve cryptography does not automatically destroy SHA-256 or every component of a blockchain.
+
+The primary concern is whether existing authentication mechanisms can continue to establish legitimate ownership.
+
+For decentralized systems, migration is not just a technical challenge. It is also a governance challenge.
+
+## What software engineers should do today
+
+Most developers do not need to implement cryptographic primitives themselves.
+
+They do need to understand where cryptography exists within their systems.
+
+A reasonable starting point is to create a cryptographic inventory covering:
+
+- TLS connections and certificates.
+- JWT signing algorithms.
+- SSH authentication.
+- API authentication.
+- Software and container signing.
+- Key management systems.
+- Third-party infrastructure dependencies.
+
+The next step is to identify which information needs long-term confidentiality and which cryptographic dependencies are difficult to replace.
+
+This leads to an increasingly important architectural principle: crypto-agility.
+
+Crypto-agility is the ability to replace cryptographic algorithms, protocols and keys without redesigning an entire system.
+
+Applications should avoid unnecessarily coupling business logic to specific cryptographic primitives.
+
+They should support algorithm versioning, controlled migration, key rotation and auditable security policies while preventing insecure downgrade paths.
+
+The goal is not to predict which algorithm will dominate the next thirty years.
+
+The goal is to build systems that can survive when today's assumptions stop being valid.
+
+## Why 2026 is a turning point
+
+Post-quantum cryptography has moved beyond academic research.
+
+On October 27, 2026, NIST finalized its transition guidance, IR 8547, outlining the migration away from quantum-vulnerable cryptographic mechanisms. Its transition framework targets the removal of vulnerable algorithms from NIST standards by 2035, with earlier migration for higher-risk systems.
+
+On December 3, 2026, major technology companies, including Google, Microsoft, Apple, OpenAI, Anthropic and Cloudflare, backed calls for accelerated adoption of post-quantum cryptography.
+
+None of this establishes that RSA or elliptic curve cryptography has already been broken by a practical quantum computer.
+
+It establishes something different: the industry recognizes that migration itself requires considerable time.
+
+The uncertainty is not a reason to ignore the problem. It is part of the reason to prepare for it.
+
+## Final thoughts
+
+The history of computer science is a history of changing assumptions.
+
+Hardware becomes faster. Architectures evolve. Algorithms once considered sufficient eventually become inadequate.
+
+Cryptography is no exception.
+
+For decades, we built digital infrastructure around mathematical problems that classical computers could not efficiently solve. Quantum computing forces us to reconsider which of those assumptions will remain reliable.
+
+Post-quantum cryptography is not simply the next generation of encryption.
+
+It is a transition in how digital systems establish confidentiality, authenticity and trust.
+
+And perhaps the most important engineering lesson is not about quantum computing at all.
+
+**Good engineering is not just building systems that work today. It is building systems that can survive the invalidation of today's assumptions.**
+
+## References and further reading
+
+1. NIST — [Post-Quantum Cryptography Project](https://csrc.nist.gov/projects/post-quantum-cryptography)
+2. NIST — [FIPS 203: ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+3. NIST — [FIPS 204: ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
+4. NIST — [FIPS 205: SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+5. NIST — [Transition to Post-Quantum Cryptography Standards, IR 8547](https://csrc.nist.gov/pubs/ir/8547/final)
+6. Cloudflare — [Post-Quantum Cryptography](https://developers.cloudflare.com/ssl/post-quantum-cryptography/)
+7. Peter Shor — [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027)
+8. Reuters — [Technology companies support post-quantum encryption guidance](https://www.reuters.com/legal/government/anthropic-others-support-us-post-quantum-encryption-guidance-2026-12-03/)
+````
