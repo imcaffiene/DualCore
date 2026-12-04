@@ -7,7 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { visit } from "unist-util-visit";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-function remarkUnwrapImages() {
+function remarkArticleFigures() {
   return (tree: any) => {
     visit(tree, "paragraph", (_node: any, index: number | undefined, parent: any) => {
       const node = _node as any;
@@ -17,7 +17,16 @@ function remarkUnwrapImages() {
         node.children.length === 1 &&
         node.children[0].type === "image"
       ) {
-        parent.children.splice(index, 1, node.children[0]);
+        const image = node.children[0];
+        node.data = { ...node.data, hName: "figure" };
+        if (image.title) {
+          node.children.push({
+            type: "paragraph",
+            data: { hName: "figcaption" },
+            children: [{ type: "text", value: image.title }],
+          });
+          delete image.title;
+        }
       }
     });
   };
@@ -54,7 +63,7 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.description,
-      images: [{ url: post.image ?? "https://www.2xstudio.in/og-image.png", width: 1200, height: 630, alt: post.title }],
+      images: [{ url: post.previewImage ?? canonicalUrl("/og-image.png"), alt: post.title }],
       url: canonicalUrl(`/blog/${post.slug}`),
       type: "article",
       publishedTime: post.date,
@@ -67,7 +76,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [post.image ?? "https://www.2xstudio.in/og-image.png"],
+      images: [post.previewImage ?? canonicalUrl("/og-image.png")],
       creator: "@i_m_caffeine",
       site: "@i_m_caffeine",
     },
@@ -85,7 +94,7 @@ function buildBreadcrumbJsonLd(post: { slug: string; title: string }) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE_URL}/blog` },
       { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
     ],
   };
@@ -112,12 +121,12 @@ export default async function BlogPostPage({
       <JsonLd data={buildBreadcrumbJsonLd(post)} />
       <Navigation />
 
-      <div className="px-6 md:px-12 lg:px-16 pt-28 pb-32 max-w-4xl mx-auto">
+      <div className="journal-reader pt-28 pb-32">
         {/* Breadcrumb — visible navigation + SEO */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 mb-10 font-sans" style={{ fontSize: "0.9375rem", color: "hsl(var(--text3))" }}>
           <Link href="/" className="transition-colors hover:text-[hsl(var(--primary))]">Home</Link>
           <span>/</span>
-          <Link href="/blog" className="transition-colors hover:text-[hsl(var(--primary))]">Blog</Link>
+          <Link href="/blog" className="transition-colors hover:text-[hsl(var(--primary))]">Journal</Link>
           <span>/</span>
           <span style={{ color: "hsl(var(--text3))" }} className="truncate max-w-[200px]">{post.title}</span>
         </nav>
@@ -166,9 +175,9 @@ export default async function BlogPostPage({
               </div>
             </div>
             <div className="flex w-full gap-3 pl-14 sm:block sm:w-auto sm:pl-0 sm:text-right">
-              <div className="font-sans" style={{ fontSize: "0.9375rem", color: "hsl(var(--text3))" }}>
-                {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-              </div>
+              <time dateTime={post.date} className="block font-sans" style={{ fontSize: "0.9375rem", color: "hsl(var(--text3))" }}>
+                {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
+              </time>
               <div className="font-sans" style={{ fontSize: "0.9375rem", color: "hsl(var(--text3))", marginTop: 1 }}>
                 {post.readTime}
               </div>
@@ -177,7 +186,7 @@ export default async function BlogPostPage({
         </header>
 
         {post.image && (
-          <div className="mb-12 overflow-hidden rounded-xl" style={{ border: "1px solid hsl(var(--border))" }}>
+          <div className="my-8 overflow-hidden rounded-xl md:my-10" style={{ border: "1px solid hsl(var(--border))" }}>
             <img
               src={post.image}
               alt={post.title}
@@ -193,7 +202,7 @@ export default async function BlogPostPage({
             components={mdxComponents}
             options={{
               mdxOptions: {
-                remarkPlugins: [remarkGfm, remarkUnwrapImages],
+                remarkPlugins: [remarkGfm, remarkArticleFigures],
                 rehypePlugins: [
                   rehypeSlug,
                   [rehypeAutolinkHeadings, { behavior: "wrap", properties: { className: ["heading-anchor"] } }],

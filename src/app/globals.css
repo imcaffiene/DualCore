@@ -7,6 +7,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --font-sans-custom: Inter, Arial, sans-serif;
   --font-display-custom: Inter, Arial, sans-serif;
@@ -282,9 +289,26 @@ button,
 .team-skills { font-size:14px; }
 .journal-list { margin-bottom: 24px; }
 .journal-list h2 { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem); font-weight: 600; }
-.journal-list p, .journal-prose { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); }
+.journal-list p { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); }
 .journal-list small { font-size: .9375rem; color: hsl(var(--text2)); }
-.journal-prose { max-width: 68ch; margin-inline: auto; font-family: var(--font-serif-custom); line-height: 1.7; overflow-wrap: break-word; }
+.journal-reader {
+  width: min(45rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+.journal-prose {
+  font-family: var(--font-serif-custom);
+  font-size: clamp(1.1875rem, 1.15rem + .15vw, 1.25rem);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.journal-prose p { margin-block-end: 1.5rem; }
+.journal-prose :is(pre, code) { font-family: "JetBrains Mono", monospace; }
+.journal-prose figure { margin-block: clamp(2rem, 4vw, 2.5rem); }
+.journal-prose figcaption {
+  margin-block-start: .5rem;
+  font: 400 clamp(.8125rem, .79rem + .1vw, .875rem)/1.5 var(--font-sans-custom);
+  color: hsl(var(--text2));
+}
 .journal-prose :is(h2, h3) {
   color: hsl(var(--foreground));
   font-family: var(--font-sans-custom);
@@ -294,8 +318,8 @@ button,
   text-align: start;
   text-wrap: wrap;
 }
-.journal-prose h2 { font-size: clamp(1.375rem, 1.3rem + .35vw, 1.5625rem); }
-.journal-prose h3 { font-size: clamp(1.25rem, 1.2rem + .25vw, 1.375rem); }
+.journal-prose h2 { font-size: clamp(1.75rem, 1.6rem + .6vw, 2rem); }
+.journal-prose h3 { font-size: clamp(1.375rem, 1.3rem + .3vw, 1.5rem); }
 .journal-prose pre { overflow-wrap: normal; }
 .journal-list a { display:grid; grid-template-columns: .45fr 1.5fr auto; gap: 5%; padding: 32px 0; border-block-start: 1px solid hsl(var(--border)); }
 .journal-time { display:block; }

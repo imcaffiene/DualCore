@@ -236,7 +236,7 @@ export function getMdxComponents(): MDXComponents {
       <img
         src={src}
         alt={alt || ""}
-        className="my-10 w-full rounded-xl object-cover"
+        className="h-auto w-full rounded-xl"
         style={{
           border: "1px solid hsl(var(--border))",
           display: "block",

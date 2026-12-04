@@ -4,6 +4,9 @@ import matter from "gray-matter";
 import readingTime from "reading-time";
 import { SITE_URL } from "./seo";
 
+export const JOURNAL_DESCRIPTION =
+  "Engineering essays by Sumit Kumar on production AI agents, LLM evaluation, AI coding tools, and post-quantum cryptography.";
+
 const BLOG_DIR = path.join(process.cwd(), "src/content/blog");
 
 export interface BlogPost {
@@ -16,6 +19,7 @@ export interface BlogPost {
   author: string;
   authorRole: string;
   image: string | undefined;
+  previewImage?: string;
   readTime: string;
   content: string;
 }
@@ -41,6 +45,7 @@ export function getAllPosts(): Omit<BlogPost, "content">[] {
       author: data.author || "2xStudio",
       authorRole: data.authorRole || "",
       image: data.image || undefined,
+      previewImage: data.previewImage || data.image || undefined,
       readTime: readTime.text,
     };
   });
@@ -67,6 +72,7 @@ export function getPost(slug: string): BlogPost | null {
     author: data.author || "2xStudio",
     authorRole: data.authorRole || "",
     image: data.image || undefined,
+    previewImage: data.previewImage || data.image || undefined,
     readTime: readTime.text,
     content,
   };
@@ -103,16 +109,11 @@ export function getRelatedPosts(
 export function buildArticleJsonLd(post: BlogPost) {
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": `${SITE_URL}/blog/${post.slug}#article`,
     headline: post.title,
     description: post.description,
-    image: {
-      "@type": "ImageObject",
-      url: post.image ?? "https://www.2xstudio.in/og-image.png",
-      width: 1200,
-      height: 630,
-    },
+    image: post.previewImage,
     datePublished: post.date,
     dateModified: post.date,
     inLanguage: "en-US",
@@ -148,20 +149,12 @@ export function buildArticleJsonLd(post: BlogPost) {
     isPartOf: {
       "@type": "Blog",
       "@id": `${SITE_URL}/blog`,
-      name: "2xStudio Engineering Blog",
+      name: "2xStudio Engineering Journal",
       publisher: {
         "@type": "Organization",
         name: "2xStudio",
         url: SITE_URL,
       },
-    },
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-        { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
-      ],
     },
   };
 }
@@ -172,10 +165,9 @@ export function buildBlogListJsonLd(posts?: Omit<BlogPost, "content">[]) {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${SITE_URL}/blog`,
-    name: "2xStudio Engineering Blog",
+    name: "2xStudio Engineering Journal",
     url: `${SITE_URL}/blog`,
-    description:
-      "Engineering insights on building production AI agents, full-stack applications, and automation systems.",
+    description: JOURNAL_DESCRIPTION,
     publisher: {
       "@type": "Organization",
       name: "2xStudio",
@@ -183,11 +175,12 @@ export function buildBlogListJsonLd(posts?: Omit<BlogPost, "content">[]) {
     },
     blogPost: allPosts.map((p) => ({
       "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/${p.slug}#article`,
       headline: p.title,
       description: p.description,
       url: `${SITE_URL}/blog/${p.slug}`,
       datePublished: p.date,
-      image: p.image ?? "https://www.2xstudio.in/og-image.png",
+      image: p.previewImage,
       keywords: p.keywords.join(", "),
       author: {
         "@type": "Person",
@@ -222,15 +215,15 @@ export function buildRssXml(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>2xStudio Engineering Blog</title>
-    <description>Engineering insights on building production AI agents, full-stack applications, and automation systems.</description>
+    <title>2xStudio Engineering Journal</title>
+    <description>${xmlText(JOURNAL_DESCRIPTION)}</description>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <language>en-US</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <image>
       <url>${SITE_URL}/og-image.png</url>
-      <title>2xStudio Engineering Blog</title>
+      <title>2xStudio Engineering Journal</title>
       <link>${SITE_URL}/blog</link>
     </image>
     ${items}

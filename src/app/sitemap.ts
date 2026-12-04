@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map(project => ({ url: canonicalUrl("/projects/" + project.id) })),
     ...getAllPosts().map(post => ({
       url: canonicalUrl("/blog/" + post.slug),
-      ...(post.image && { images: [post.image] }),
+      ...(post.previewImage && { images: [post.previewImage] }),
     })),
   ];
 }
