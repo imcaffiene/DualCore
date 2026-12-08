@@ -26,19 +26,27 @@ export default function ProjectIndex() {
   return (
     <>
       <Navigation />
-      <div className="studio-wrap">
-        <header className="index-intro"><h1>Our work.</h1><p>Eight products across web, mobile, and automation. Explore the engineering decisions behind each one.</p></header>
+      <div className="studio-wrap catalog-index project-index">
+        <header><h1>Our work.</h1><p>Eight products across web, mobile, and automation. Explore the engineering decisions behind each one.</p></header>
         <div className="filters" role="group" aria-label="Filter projects by platform">{FILTERS.map(f => (
           <button aria-pressed={filter === f.value} key={f.value} onClick={() => setFilter(f.value)}>{f.label}</button>
         ))}</div>
-        <div className="project-grid">{filtered.map(project => (
-          <article key={project.id}>
-            <Link href={`/projects/${project.id}`} className="project-link">
-              <div className="project-image"><Image unoptimized src={project.image} fill sizes="(max-width: 700px) 92vw, 45vw" alt="" /></div>
-              <small>{project.client} · {project.year}</small><h2>{project.title}<ArrowUpRight size={22} /></h2>
+        <div className="catalog-grid">{filtered.map(project => (
+          <article key={project.id} className="catalog-entry project-entry">
+            <Link href={`/projects/${project.id}`} className="project-case">
+              <div className="project-image">
+                <Image unoptimized src={project.image} fill sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 355px" alt="" />
+              </div>
+              <div className="catalog-entry-title"><h2>{project.title}</h2><ArrowUpRight size={15} aria-hidden /></div>
+              <p>{project.description}</p>
             </Link>
-            <p>{project.description}</p>
-            {project.liveUrl && <a href={project.liveUrl} className="studio-link" target="_blank" rel="noreferrer">Visit project ↗</a>}
+            <div className="catalog-entry-meta">
+              {project.tags.slice(0, 3).map(tag => <span key={tag} className="catalog-tag">{tag}</span>)}
+            </div>
+            <div className="project-credit">
+              <span>{project.client} · {project.year}</span>
+              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`}>Visit project ↗</a>}
+            </div>
           </article>
         ))}</div>
       </div><SiteFooter />

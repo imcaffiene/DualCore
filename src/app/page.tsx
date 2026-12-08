@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Navigation } from "@/features/Navigation";
 import { SiteFooter } from "@/features/SiteFooter";
 import Link from "next/link";
+import "./home.css";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projectData";
 import { Hero } from "@/features/Hero";
@@ -26,7 +27,7 @@ const featuredWork = [
 
 export default function HomePage() {
   return (
-    <div className="bg-background min-h-screen">
+    <div className="studio-home bg-background min-h-screen">
       <JsonLd data={buildProfessionalServiceJsonLd()} />
       <JsonLd data={buildWebSiteJsonLd()} />
       <Navigation />

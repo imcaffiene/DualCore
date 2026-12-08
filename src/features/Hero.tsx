@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-
 import { team } from "@/data/team";
 
 export function Hero() {
   return (
-    <section className="home-hero" aria-labelledby="studio-introduction">
-      <div className="studio-wrap cover">
-        <div className="cover-copy">
-          <h1 id="studio-introduction">Software by<br /><strong>Sumit &amp; <br />Shubham.</strong></h1>
-          <p>We’re two engineers in India building full-stack web apps, iOS and Android apps, and AI agents. You work with us from the first sketch through launch.</p>
-          <a className="cover-link" href="#selected-work">See what we’ve shipped <ArrowDown size={18} /></a>
+    <section className="engineering-hero" aria-labelledby="studio-introduction">
+      <div className="studio-wrap engineering-cover">
+        <div>
+          <h1 id="studio-introduction">Hi, we’re Sumit <br />&amp; Shubham.</h1>
+          <p>We’re the two engineers behind 2xStudio. We build web apps, mobile apps, and AI tools. From your first sketch to launch day, you work directly with us.</p>
+          <a className="engineering-action" href="#selected-work">Explore our projects <ArrowDown size={16} /></a>
         </div>
         <div className="portraits" aria-label="The engineers">
           {team.map(member => (

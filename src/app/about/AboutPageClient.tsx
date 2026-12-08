@@ -27,10 +27,13 @@ export default function AboutPageClient() {
       <Navigation />
       <section className="studio-wrap index-intro"><h1>Meet the studio.</h1><p>Two independent engineers based in India. We work directly with you on the architecture, design, and delivery of your product.</p></section>
       <section className="studio-wrap team-grid" aria-label="Our team">{team.map(member => (
-        <article key={member.initials} id={member.initials}><Image src={member.photo} width={700} height={800} alt={member.name} />
-          <small>{member.role}</small><h2>{member.name}</h2>
-          <p>{member.bio}</p><p className="team-skills">{member.skills.join(" · ")}</p>
-          <a className="studio-link" href={member.social.href}>{member.social.platform} ↗</a>
+        <article key={member.initials} id={member.initials}>
+          <Image src={member.photo} width={400} height={400} sizes="(max-width: 700px) 200px, 200px" alt={member.name} />
+          <div>
+            <small>{member.role}</small><h2>{member.name}</h2>
+            <p>{member.bio}</p><p className="team-skills">{member.skills.join(" · ")}</p>
+            <a className="studio-link" href={member.social.href}>{member.social.platform} ↗</a>
+          </div>
         </article>
       ))}</section>
       <dl className="studio-wrap hero-metrics">{stats.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.num}</dd></div>)}</dl>
