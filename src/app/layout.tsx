@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.2xstudio.in/og-image.png",
+        url: "https://www.2xstudio.in/og-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "2xStudio — AI Agents & Full-Stack Engineering Studio",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Two senior engineers building production AI agents, automation systems, and complex full-stack applications.",
     creator: "@i_m_caffeine",
     site: "@i_m_caffeine",
-    images: ["https://www.2xstudio.in/og-image.png"],
+    images: ["https://www.2xstudio.in/og-image.png?v=2"],
   },
   robots: {
     index: true,

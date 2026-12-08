@@ -6,7 +6,7 @@ export function canonicalUrl(path: string): string {
   return `${SITE_URL}${clean}`;
 }
 
-export function pageMetadata(path: string, title: string, description: string, image = canonicalUrl("/og-image.png")) {
+export function pageMetadata(path: string, title: string, description: string, image = `${canonicalUrl("/og-image.png")}?v=2`) {
   const displayTitle = title + " | 2xStudio";
   return {
     title: { absolute: displayTitle },
