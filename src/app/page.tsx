@@ -3,7 +3,6 @@ import { pageMetadata } from "@/lib/seo";
 import { Navigation } from "@/features/Navigation";
 import { SiteFooter } from "@/features/SiteFooter";
 import Link from "next/link";
-import "./home.css";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projectData";
 import { Hero } from "@/features/Hero";
