@@ -38,11 +38,11 @@ export default function HomePage() {
       <section id="selected-work" className="studio-wrap studio-section selected-work">
         <div className="split-heading">
           <h2>Selected work</h2>
-          <Link className="studio-link" href="/projects">All {projects.length} projects <ArrowUpRight size={16} /></Link>
+          <Link prefetch={false} className="studio-link" href="/projects">All {projects.length} projects <ArrowUpRight size={16} /></Link>
         </div>
         <div className="work-index">
           {featuredWork.map(({ id, name, detail }) => (
-            <Link href={`/projects/${id}`} key={id}>
+            <Link prefetch={false} href={`/projects/${id}`} key={id}>
               <h3>{name}</h3><p>{detail}</p><ArrowUpRight size={24} aria-hidden />
             </Link>
           ))}

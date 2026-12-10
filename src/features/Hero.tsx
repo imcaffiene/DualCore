@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { team } from "@/data/team";
@@ -14,10 +14,13 @@ export function Hero() {
         </div>
         <div className="portraits" aria-label="The engineers">
           {team.map(member => (
-            <Link key={member.initials} className="portrait" href={`/about#${member.initials}`}>
+            <Link prefetch={false} key={member.initials} className="portrait" href={`/about#${member.initials}`}>
               <figure>
                 <div className="portrait-photo">
-                  <Image src={member.photo} sizes="(max-width: 700px) 40vw, 22vw" fill alt="" loading="eager" />
+                  <img {...getImageProps({
+                    src: member.photo, alt: "", fill: true, loading: "eager",
+                    sizes: "(max-width: 700px) 40vw, 22vw",
+                  }).props} />
                 </div>
                 <figcaption>{member.name}<ArrowUpRight size={15} aria-hidden /></figcaption>
               </figure>
