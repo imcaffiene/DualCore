@@ -28,6 +28,26 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
+function isConnectTimeout(error: unknown) {
+  return error instanceof Error && error.cause instanceof Error &&
+    "code" in error.cause && error.cause.code === "UND_ERR_CONNECT_TIMEOUT";
+}
+
+async function sendToBrevo(options: RequestInit) {
+  const send = () => fetch(BREVO_SEND_ENDPOINT, {
+    ...options,
+    signal: AbortSignal.timeout(12_000),
+  });
+
+  try {
+    return await send();
+  } catch (error) {
+    // A connection timeout happens before Brevo can receive the email request.
+    if (!isConnectTimeout(error)) throw error;
+    return send();
+  }
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json().catch(() => null);
@@ -96,7 +116,7 @@ export async function POST(req: Request) {
       safeMessage,
     ].join("\n");
 
-    const response = await fetch(BREVO_SEND_ENDPOINT, {
+    const response = await sendToBrevo({
       method: "POST",
       headers: {
         accept: "application/json",
@@ -124,13 +144,17 @@ export async function POST(req: Request) {
       const errorText = await response.text();
       console.error("[contact] Brevo error:", response.status, errorText);
       return NextResponse.json(
-        { error: "Failed to send. Please try again." },
-        { status: 500 },
+        { error: "The mail provider could not send your inquiry." },
+        { status: 502 },
       );
     }
 
     return NextResponse.json({ success: true });
   } catch (err) {
+    if (isConnectTimeout(err) || (err instanceof Error && err.name === "TimeoutError")) {
+      console.error("[contact] Brevo connection or response timed out.");
+      return NextResponse.json({ error: "Mail service timed out." }, { status: 504 });
+    }
     console.error("[contact] Brevo error:", err);
     return NextResponse.json(
       { error: "Failed to send. Please try again." },
