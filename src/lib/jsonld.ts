@@ -13,7 +13,7 @@ export const organizationJsonLd = {
   "@id": `${SITE_URL}#organization`,
   name: "2xStudio",
   url: SITE_URL,
-  email: "imcaffiene@gmail.com",
+  email: "project@2xstudio.in",
   description:
     "A two-person engineering studio specializing in production AI agents, automation systems, and complex full-stack applications.",
   foundingDate: "2024",
@@ -27,7 +27,7 @@ export const organizationJsonLd = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "imcaffiene@gmail.com",
+    email: "project@2xstudio.in",
     availableLanguage: ["English", "Hindi"],
     areaServed: "Worldwide",
   },

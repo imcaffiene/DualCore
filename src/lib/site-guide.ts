@@ -10,7 +10,7 @@ export function studioOverview() {
 ## Studio
 
 - [Studio and frequently asked questions](${SITE_URL}/about)
-- [Contact the studio](${SITE_URL}/#contact) or email imcaffiene@gmail.com.
+- [Contact the studio](${SITE_URL}/#contact) or email project@2xstudio.in.
 ${team.map(person => `- [${person.name}](${SITE_URL}/about#${person.initials}) — ${person.role}. ${person.bio}`).join("\n")}
 
 ## Services

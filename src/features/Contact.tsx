@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
 const InquiryForm = lazy(() => import("./InquiryForm"));
-const studioEmail = "imcaffiene@gmail.com";
+const studioEmail = "project@2xstudio.in";
 
 export function Contact() {
   const [inquiryState, setInquiryState] = useState<"unopened" | "open" | "closed">("unopened");

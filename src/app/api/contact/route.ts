@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const CONTACT_RECIPIENT_EMAIL = "imcaffiene@gmail.com";
+const CONTACT_RECIPIENT_EMAIL = "project@2xstudio.in";
 const DEFAULT_FROM_EMAIL = "hello@2xstudio.in";
 const DEFAULT_FROM_NAME = "2xStudio Contact";
 const BREVO_SEND_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
